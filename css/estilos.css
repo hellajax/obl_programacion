@@ -1,0 +1,59 @@
+/* 
+Grupo M1D - Rodrigo Charamelo (332270)
+Grupo M1D - Anna Mourelle (359282)
+*/
+
+body {
+    color: #000000;
+}
+
+header {
+    text-align: center;
+}
+
+section {
+    background-color: #DBF3D7;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+h2, h3 {
+    color: #000000;
+}
+
+article {
+    background-color: #74FA8D;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+article label {
+    margin-top: 10px;
+}
+
+article input[type="text"],
+article input[type="number"],
+article input[type="date"],
+article input[type="button"],
+article select {
+    display: block;
+    min-width: 150px;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+}
+
+footer {
+    text-align: center;
+    background-color: #EFF3D6;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 5px;
+}
