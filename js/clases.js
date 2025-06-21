@@ -9,8 +9,8 @@ class Carrera{
         return cupos > 0 && cupos < 1000;
     }
     toString(){
-        return "Nombre de carrera " + nombre + " Departamento: " + departamento + " fecha: "
-        + fecha + " cupos: " + cupos;
+        return this.nombre + " - " + this.departamento + " - "
+        + this.fecha + " - " + this.cupos;
     }
     compararFecha(otraCarrera){
         return this.fecha.localeCompare(otraCarrera.fecha)
@@ -34,6 +34,10 @@ class Corredor{
         this.cedula = cedula;
         this.fechaVencimiento = fechaVencimiento;
         this.tipoDeportista = tipoDeportista;
+    }
+
+    toString(){
+        return this.nombre + " - " + this.cedula
     }
 }
 
