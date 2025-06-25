@@ -21,7 +21,7 @@ function agregarCarrera(){
     if(document.getElementById("carreras").reportValidity()){
         let nombre = document.getElementById("nombreC").value;
         let departamento = document.getElementById("departamento").value;
-        let fecha = document.getElementById("fecha").valueAsDate;
+        let fecha = document.getElementById("fecha").value;
         let cupos =  document.getElementById("cupos").value;
         let inscriptos = 0
         
@@ -61,7 +61,7 @@ function agregarPatrocinador(){
         let nombre = document.getElementById("nombreCo").value;
         let edad = document.getElementById("edad").value;
         let cedula = document.getElementById("cedula").value;
-        let fichaMedica = document.getElementById("fVencimiento").valueAsDate;
+        let fechaVencimiento = document.getElementById("fVencimiento").value;
         let tipo = "comun"
         if(document.getElementById("elite").value){
             tipo = "elite"
@@ -71,7 +71,7 @@ function agregarPatrocinador(){
             alert("YA EXISTE LA CEDULA" )
         }
         else{
-        sistema.agregarCorredores(new Corredor(nombre, edad, cedula, fichaMedica, tipo, numeroDorsal))
+        sistema.agregarCorredores(new Corredor(nombre, edad, cedula, fechaVencimiento, tipo, numeroDorsal))
         document.getElementById("corredores").reset();
         actualizar()
         }
@@ -84,7 +84,7 @@ function inscribirse(){
         let corredor = sistema.darCorredoresIndice(indice1)
         let indice2 = document.getElementById("carreraAInscribirse").selectedIndex
         let carrera = sistema.darCarrerasIndice(indice2)
-        if(sistema.fichaValida(corredor.fichaMedica, carrera.fecha) && (sistema.hayCupos(carrera))){
+        if(sistema.fichaValida(corredor.fechaVencimiento, carrera.fecha) && (sistema.hayCupos(carrera))){
             corredor.numeroDorsal = carrera.inscriptos
             sistema.agregarInscriptos(corredor)
             carrera.inscriptos++

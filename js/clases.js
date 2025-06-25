@@ -162,8 +162,10 @@ class Sistema{
         return existe
     }
     fichaValida(ficha, fechaCarrera){
+        let fechaVencimiento = new Date(ficha)
+        let fechaDeCarrera = new Date(fechaCarrera)
         let valido = false
-        if(ficha >= fechaCarrera){
+        if(fechaVencimiento >= fechaDeCarrera){
             valido = true
         }
         return valido
