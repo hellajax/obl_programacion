@@ -1,9 +1,11 @@
 class Carrera{
-    constructor(nombre, departamento, fecha, cupos){
+    constructor(nombre, departamento, fecha, cupos, inscriptos, numeroDorsal){
         this.nombre = nombre;
         this.departamento = departamento;
         this.fecha = fecha;
         this.cupos = cupos;
+        this.inscriptos = inscriptos
+        this.numeroDorsal = numeroDorsal
     }
     cuposValidos(){
         return cupos > 0 && cupos < 1000;
@@ -12,8 +14,8 @@ class Carrera{
         return this.nombre + " - " + this.departamento + " - "
         + this.fecha + " - " + this.cupos;
     }
-    compararFecha(otraCarrera){
-        return this.fecha.localeCompare(otraCarrera.fecha)
+    compararCon(otraCarrera){
+        return this.nombre.toUpperCase().localeCompare(otraCarrera.nombre.toUpperCase());
     }
 }
 
@@ -24,21 +26,29 @@ class Patrocinador{
         this.rubro = rubro;
         this.carrera = carrera;
     }
+    
+    
 
 }
 
 class Corredor{
-    constructor(nombre, edad, cedula, fechaVencimiento, tipoDeportista){
+    constructor(nombre, edad, cedula, fechaVencimiento, tipoDeportista, numeroDorsal){
         this.nombre = nombre;
         this.edad = edad;
         this.cedula = cedula;
         this.fechaVencimiento = fechaVencimiento;
         this.tipoDeportista = tipoDeportista;
+        this.numeroDorsal = numeroDorsal
     }
 
     toString(){
         return this.nombre + " - " + this.cedula
     }
+    compararCon(otro){
+        let dif = this.nombre.toUpperCase().localeCompare(otro.nombre.toUpperCase());
+        return dif;
+    }
+    
 }
 
 
@@ -58,9 +68,13 @@ class Sistema{
     }
     agregarCarreras(carrera){
         this.listaCarreras.push(carrera)
+        this.listaCarreras.sort(function(a,b){ return a.compararCon(b)})
     }
     darTodasCarreras(){
         return this.listaCarreras
+    }
+    darCarrerasIndice(indice){
+        return this.listaCarreras[indice]
     }
     agregarPatrocinadores(patrocinador){
         this.listaPatrocinadores.push(patrocinador)
@@ -70,9 +84,13 @@ class Sistema{
     }
     agregarCorredores(corredor){
         this.listaCorredores.push(corredor)
+        this.listaCorredores.sort(function(a,b){ return a.compararCon(b)})
     }
     darTodosCorredores(){
         return this.listaCorredores
+    }
+    darCorredoresIndice(indice){
+        return this.listaCorredores[indice]
     }
     agregarInscriptos(inscripto){
         this.listaInscriptos.push(inscripto)
@@ -134,4 +152,29 @@ class Sistema{
         let porcentaje =  parseFloat((elite*100)/todos)
         return porcentaje
     }
-} 
+    estaCedula(cedula){
+        let existe = false
+        for(let elem of this.listaCorredores){
+            if(elem.cedula == cedula){
+                existe = true
+            }
+        }
+        return existe
+    }
+    fichaValida(ficha, fechaCarrera){
+        let valido = false
+        if(ficha >= fechaCarrera){
+            valido = true
+        }
+        return valido
+        
+    }
+    hayCupos(carrera){
+        let hay = false
+        if (carrera.cupos >= carrera.inscriptos){
+            hay = true
+     
+        }
+        return hay
+    }
+}

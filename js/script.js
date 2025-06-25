@@ -14,17 +14,18 @@ function inicio(){
 function actualizar(){
     cargarComboCarreras()
     cargarComboCorredores()
-    cargarTabla()
+    
 
 }
 function agregarCarrera(){
     if(document.getElementById("carreras").reportValidity()){
         let nombre = document.getElementById("nombreC").value;
         let departamento = document.getElementById("departamento").value;
-        let fecha = document.getElementById("fecha").value;
+        let fecha = document.getElementById("fecha").valueAsDate;
         let cupos =  document.getElementById("cupos").value;
-
-        sistema.agregarCarreras(new Carrera (nombre, departamento, fecha, cupos))
+        let inscriptos = 0
+        
+        sistema.agregarCarreras(new Carrera (nombre, departamento, fecha, cupos, inscriptos))
         document.getElementById("carreras").reset();
         actualizar();
     }
@@ -34,12 +35,24 @@ function agregarPatrocinador(){
     if(document.getElementById("patrocinadores").reportValidity()){    
         let nombre = document.getElementById("nombreP").value;
         let rubro = document.getElementById("rubro").value;
-        let carreraAPatrocinar = document.getElementById("carrerasP").value;
-        
-        
-        sistema.agregarPatrocinadores(new Patrocinador(nombre, rubro, carreraAPatrocinar))
-        document.getElementById("patrocinadores").reset();
-        actualizar()
+        let indice = document.getElementById("carrerasP").selectedIndex;
+        let carreraAPatrocinar = sistema.darCarrerasIndice(indice)
+        let lista = sistema.darTodosPatrocinadores();
+        let existe = false
+        for(let i = 0; i< lista.length && !existe; i++){
+            if(lista[i].nombre == nombre){
+                lista[i].rubro = rubro
+                lista[i].carrera = carreraAPatrocinar
+                existe = true
+                document.getElementById("patrocinadores").reset();
+                actualizar()
+            }   
+        }   
+        if(!existe){
+            sistema.agregarPatrocinadores(new Patrocinador(nombre, rubro, carreraAPatrocinar))
+            document.getElementById("patrocinadores").reset();
+            actualizar()
+        }
     }
 }
 
@@ -48,20 +61,42 @@ function agregarPatrocinador(){
         let nombre = document.getElementById("nombreCo").value;
         let edad = document.getElementById("edad").value;
         let cedula = document.getElementById("cedula").value;
-        let fichaMedica = document.getElementById("fVencimiento").value;
+        let fichaMedica = document.getElementById("fVencimiento").valueAsDate;
         let tipo = "comun"
         if(document.getElementById("elite").value){
             tipo = "elite"
         }
-        sistema.agregarCorredores(new Corredor(nombre, edad, cedula, fichaMedica, tipo))
+        let numeroDorsal = 0
+        if(sistema.estaCedula(cedula)){
+            alert("YA EXISTE LA CEDULA" )
+        }
+        else{
+        sistema.agregarCorredores(new Corredor(nombre, edad, cedula, fichaMedica, tipo, numeroDorsal))
         document.getElementById("corredores").reset();
         actualizar()
+        }
     }
 }
 
 function inscribirse(){
-
+    if(document.getElementById("inscripciones").reportValidity()){    
+        let indice1 = document.getElementById("corredorAInscribirse").selectedIndex;
+        let corredor = sistema.darCorredoresIndice(indice1)
+        let indice2 = document.getElementById("carreraAInscribirse").selectedIndex
+        let carrera = sistema.darCarrerasIndice(indice2)
+        if(sistema.fichaValida(corredor.fichaMedica, carrera.fecha) && (sistema.hayCupos(carrera))){
+            corredor.numeroDorsal = carrera.inscriptos
+            sistema.agregarInscriptos(corredor)
+            carrera.inscriptos++
+            cargarTabla()
+        }
+        else{
+            alert("NO SE PUDO VALIDAR LA FECHA O NO HAY CUPOS")
+        }
+    }    
 }
+
+
 
 function cargarComboCarreras(){
     let combitoPatrocinador = document.getElementById("carrerasP")
@@ -130,6 +165,8 @@ function cargarTabla(){
             celdaCedula.innerHTML = elem.cedula
             let celdaFicha = fila.insertCell();
             celdaFicha.innerHTML = elem.fechaVencimiento
+            let celdaNumero = fila.insertCell();
+            celdaNumero.innerHTML = elem.numeroDorsal;
             
         }
     }
