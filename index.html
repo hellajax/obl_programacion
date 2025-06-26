@@ -30,9 +30,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
             <h3>Carreras</h3>
             <form id="carreras">
                 <label for="nombreC">Nombre:</label>
-                <input type="text" id="nombreC">
+                <input type="text" id="nombreC" required>
                 <label for="departamento">Departamento:</label>
-                <select name="departamentos" id="departamento">
+                <select name="departamentos" id="departamento" required>
                     <option value="Montevideo" id="1">Montevideo</option>
                     <option value="Canelones" id="2">Canelones</option>
                     <option value="Maldonado" id="3">Maldonado</option>
@@ -54,9 +54,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
                     <option value="Tacuarembo" id="19">Tacuarembó</option>
                 </select>
                 <label for="fecha">Fecha:</label>
-                <input type="date" id="fecha">
+                <input type="date" id="fecha" required> 
                 <label for="cupos">Cupo:</label>
-                <input type="number" id="cupos" value="30" min="1" max="1000">
+                <input type="number" id="cupos" value="30" min="1" max="1000" required>
                 <input type="button" id="agregarCarrera" name="boton" value="Agregar carrera">
             </form>
         </article>
@@ -64,9 +64,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
             <h3>Patrocinadores</h3>
             <form id="patrocinadores">
                 <label for="nombreP">Nombre:</label>
-                <input type="text" id="nombreP">
+                <input type="text" id="nombreP" required>
                 <label for="rubro">Rubro:</label>
-                <select name="rubro" id="rubro">
+                <select name="rubro" id="rubro" required>
                     <option value="alimenticio">Alimenticio</option>
                     <option value="banco">Banco</option>
                     <option value="bebidas">Bebidas</option>
@@ -76,36 +76,36 @@ Grupo M1D - Anna Mourelle (Número 359282)
                     <option value="general">General</option>
                 </select>
                 <label for="carrerasP">Carreras:</label>
-                <select multiple name="carrerasP" id="carrerasP"></select>
+                <select multiple name="carrerasP" id="carrerasP" required></select>
                 <input type="button" id="botonPatrocinador" name="boton" value="Agregar/Actualizar patrocinador">
             </form>
         </article>
         <article>
             <h3>Corredores</h3>
-            <form id="corredores"></form>
+            <form id="formularioCorredores">
                 <label for="nombreCo">Nombre:</label>
-                <input type="text" id="nombreCo">
+                <input type="text" id="nombreCo" required>
                 <label for="edad">Edad:</label>
-                <input type="number" name="edad" id="edad" min="18" max="100">
+                <input type="number" name="edad" id="edad" required min="18" max="100" >
                 <label for="cedula">Cédula:</label>
-                <input type="number" id="cedula">
+                <input type="number" id="cedula" required>
                 <label for="fVencimiento">Fecha de vencimiento de ficha médica:</label>
-                <input type="date" id="fVencimiento">
+                <input type="date" id="fVencimiento" required>
                 <label>Tipo de corredor:</label>
-                <input type="radio" id="elite" name="tipoCorredor">
+                <input type="radio" id="elite" name="tipoCorredor" value="elite">
                 <label for="elite">Deportista de Élite</label>
-                <input type="radio" id="comun" name="tipoCorredor" checked>
+                <input type="radio" id="comun" name="tipoCorredor" value="comun" checked>
                 <label for="comun">Deportista Común</label>
                 <input type="button" id="botonCorredor" name="boton" value="Agregar Corredor">
             </form>
         </article>
         <article>
             <h3>Inscripciones</h3>
-            <form id="inscripciones"></form>
+            <form id="inscripciones">
                 <label for="carreraAInscribirse">Carrera:</label>
-                <select name="carreraInscripcion" id="carreraAInscribirse"></select>
+                <select name="carreraInscripcion" id="carreraAInscribirse" required></select>
                 <label for="corredorAInscribirse">Corredor:</label>
-                <select name="corredorInscripcion" id="corredorAInscribirse"></select>
+                <select name="corredorInscripcion" id="corredorAInscribirse" required></select>
                 <input type="button" id="botonInscripcion" name="boton" value="Inscribirse">
             </form>
         </article>
@@ -114,16 +114,16 @@ Grupo M1D - Anna Mourelle (Número 359282)
         <h2 id="estadisticas">Estadísticas</h2>
         <article>
             <h3>Datos generales</h3>
-            <p>Promedio de inscriptos por carrera: Sin datos</p>
+            <p id="promedioInscriptos">Promedio de inscriptos por carrera: Sin datos</p>
             <p>Carrera con más inscriptos:</p>
-            <ul>
+            <ul id="masInscriptos">
                 <li>Sin Datos</li>
             </ul>
             <p>Carreras sin datos ordenadas por fecha:</p>
-            <ul>
+            <ul id="carrerasSinDatos">
                 <li>Sin datos</li>
             </ul>
-            <p>Porcentaje de corredores de Élite: Sin datos</p>
+            <p id="porcentajeDeElite">Porcentaje de corredores de Élite: Sin datos</p>
         </article>
         <article>
             <h3>Consulta inscriptos</h3>
@@ -135,8 +135,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
                 <label for="ordenarNombre">Nombre</label>
                 <input type="radio" id="ordenarNumero" name="ordenar">
                 <label for="ordenarNumero">Número</label>
+                <input type="button"  id="botonConsultaCarrera" value="Consultar">
             </form>
-            <table id="tabla">
+            <table>
                 <caption>Inscriptos</caption>
                 <thead>
                     <tr>
@@ -147,6 +148,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
                         <th>Número</th>
                     </tr>
                 </thead>
+                <tbody id="tabla">
+                    
+                </tbody>
             </table>
         </article>
         <article>
