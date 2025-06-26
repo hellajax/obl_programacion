@@ -57,6 +57,10 @@ class Inscripcion{
         this.corredor = corredor;
         this.carrera = carrera;
     }
+    toString(){
+        return this.corredor + " " + this.carrera
+    }
+
 }
 
 class Sistema{
@@ -92,15 +96,23 @@ class Sistema{
     darCorredoresIndice(indice){
         return this.listaCorredores[indice]
     }
-    agregarInscriptos(inscripto){
-        this.listaInscriptos.push(inscripto)
+    agregarInscriptos(inscripto , carrera){
+        this.listaInscriptos.push(inscripto, carrera)
     }
     darTodosInscriptos(){
         return this.listaInscriptos
     }
     promedioDeInscriptos(){
         let prom = this.listaInscriptos.length/this.listaCarreras.length
-        return prom.toFixed(2);
+        let x = prom.toFixed(2);
+        let retorno = ""
+        if(this.listaCarreras.length == 0){
+            retorno  = "Sin datos"
+        }
+        else{
+            retorno = x 
+        }
+        return retorno
     }
     carreraMasInscriptos(){
         let resultado = []
@@ -144,13 +156,20 @@ class Sistema{
     porcentajeElite(){
         let todos = this.listaCorredores.length
         let elite = 0
+        let retono = ""
         for(let elem of this.listaCorredores){
-            if(this.listaCorredores.tipoDeportista == "elite"){
+            if(elem.tipoDeportista == "elite"){
                 elite ++
             }
         }
-        let porcentaje =  parseFloat((elite*100)/todos)
-        return porcentaje
+        let porcentaje = parseFloat((elite*100)/todos)
+        if(todos == 0){
+            retono = "Sin datos"
+        }
+        else{
+            retono = porcentaje + "%"  
+        }    
+        return retono
     }
     estaCedula(cedula){
         let existe = false
@@ -178,5 +197,14 @@ class Sistema{
      
         }
         return hay
+    }
+    filtrarCarrera(carrera){
+        let lista = []
+        for(let elem of this.listaInscriptos){
+            if(elem.carrera.nombre == carrera.nombre){
+                lista.push(elem.corredor)
+            }
+        }
+        return lista
     }
 }
