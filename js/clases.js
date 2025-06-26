@@ -1,11 +1,11 @@
 class Carrera{
-    constructor(nombre, departamento, fecha, cupos, inscriptos, numeroDorsal){
+    constructor(nombre, departamento, fecha, cupos, inscriptos){
         this.nombre = nombre;
         this.departamento = departamento;
         this.fecha = fecha;
         this.cupos = cupos;
         this.inscriptos = inscriptos
-        this.numeroDorsal = numeroDorsal
+        
     }
     cuposValidos(){
         return cupos > 0 && cupos < 1000;
@@ -32,13 +32,13 @@ class Patrocinador{
 }
 
 class Corredor{
-    constructor(nombre, edad, cedula, fechaVencimiento, tipoDeportista, numeroDorsal){
+    constructor(nombre, edad, cedula, fechaVencimiento, tipoDeportista){
         this.nombre = nombre;
         this.edad = edad;
         this.cedula = cedula;
         this.fechaVencimiento = fechaVencimiento;
         this.tipoDeportista = tipoDeportista;
-        this.numeroDorsal = numeroDorsal
+        
     }
 
     toString(){
@@ -53,12 +53,17 @@ class Corredor{
 
 
 class Inscripcion{
-    constructor(corredor, carrera){
+    constructor(corredor, carrera, numeroDorsal){
         this.corredor = corredor;
         this.carrera = carrera;
+        this.numeroDorsal = numeroDorsal;
     }
     toString(){
-        return this.corredor + " " + this.carrera
+        return this.corredor + " " + this.carrera + " " + this.numeroDorsal
+    }
+    compararCon(otro){
+        let dif = this.nombre.toUpperCase().localeCompare(otro.nombre.toUpperCase());
+        return dif;
     }
 
 }
@@ -96,8 +101,8 @@ class Sistema{
     darCorredoresIndice(indice){
         return this.listaCorredores[indice]
     }
-    agregarInscriptos(inscripto , carrera){
-        this.listaInscriptos.push(inscripto, carrera)
+    agregarInscriptos(inscripto){
+        this.listaInscriptos.push(inscripto)
     }
     darTodosInscriptos(){
         return this.listaInscriptos
@@ -167,7 +172,7 @@ class Sistema{
             retono = "Sin datos"
         }
         else{
-            retono = porcentaje + "%"  
+            retono = porcentaje.toFixed(2) + "%"  
         }    
         return retono
     }
@@ -201,10 +206,20 @@ class Sistema{
     filtrarCarrera(carrera){
         let lista = []
         for(let elem of this.listaInscriptos){
-            if(elem.carrera.nombre == carrera.nombre){
-                lista.push(elem.corredor)
+            if(elem.carrera == carrera){
+                lista.push(elem)
             }
         }
         return lista
+    }
+    estaInscripto(corredor, carrera) {
+        let esta = false
+        for(let elem of this.listaInscriptos){
+            if(elem.corredor == corredor && elem.carrera == carrera){
+                esta = true
+            }
+        }
+        return esta    
+        
     }
 }

@@ -129,7 +129,9 @@ Grupo M1D - Anna Mourelle (Número 359282)
             <h3>Consulta inscriptos</h3>
             <form id="consultaInscriptos"></form>
                 <label for="consultaCarrera">Carrera:</label>
-                <select name="consultaCarrera" id="consultaCarrera"></select>
+                <select name="consultaCarrera" id="consultaCarrera">
+                    <option id="opcion" value="todas"></option>
+                </select>
                 <label>Ordenar por:</label>
                 <input type="radio" id="ordenarNombre" name="ordenar" checked>
                 <label for="ordenarNombre">Nombre</label>
@@ -137,7 +139,7 @@ Grupo M1D - Anna Mourelle (Número 359282)
                 <label for="ordenarNumero">Número</label>
                 <input type="button"  id="botonConsultaCarrera" value="Consultar">
             </form>
-            <table>
+            <table id="tabla">
                 <caption>Inscriptos</caption>
                 <thead>
                     <tr>
@@ -148,9 +150,7 @@ Grupo M1D - Anna Mourelle (Número 359282)
                         <th>Número</th>
                     </tr>
                 </thead>
-                <tbody id="tabla">
-                    
-                </tbody>
+                
             </table>
         </article>
         <article>
