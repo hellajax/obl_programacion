@@ -7,6 +7,7 @@ function inicio(){
     document.getElementById("botonPatrocinador").addEventListener("click", agregarPatrocinador)
     document.getElementById("botonCorredor").addEventListener("click", agregarCorredor)
     document.getElementById("botonInscripcion").addEventListener("click", inscribirse)
+    document.getElementById("botonConsultaCarrera").addEventListener("click", cargarTabla)
     
 }
 
@@ -14,8 +15,9 @@ function inicio(){
 function actualizar(){
     cargarComboCarreras()
     cargarComboCorredores()
-    
-
+    cargarPorcentajeElite()
+    promedioDeInscriptos()
+    cargarTabla()
 }
 function agregarCarrera(){
     if(document.getElementById("carreras").reportValidity()){
@@ -57,13 +59,13 @@ function agregarPatrocinador(){
 }
 
  function agregarCorredor(){
-    if(document.getElementById("corredores").reportValidity()){ 
+    if(document.getElementById("formularioCorredores").reportValidity()){ 
         let nombre = document.getElementById("nombreCo").value;
         let edad = document.getElementById("edad").value;
         let cedula = document.getElementById("cedula").value;
         let fechaVencimiento = document.getElementById("fVencimiento").value;
         let tipo = "comun"
-        if(document.getElementById("elite").value){
+        if(document.getElementById("elite").checked){
             tipo = "elite"
         }
         let numeroDorsal = 0
@@ -72,7 +74,7 @@ function agregarPatrocinador(){
         }
         else{
         sistema.agregarCorredores(new Corredor(nombre, edad, cedula, fechaVencimiento, tipo, numeroDorsal))
-        document.getElementById("corredores").reset();
+        document.getElementById("formularioCorredores").reset();
         actualizar()
         }
     }
@@ -86,13 +88,14 @@ function inscribirse(){
         let carrera = sistema.darCarrerasIndice(indice2)
         if(sistema.fichaValida(corredor.fechaVencimiento, carrera.fecha) && (sistema.hayCupos(carrera))){
             corredor.numeroDorsal = carrera.inscriptos
-            sistema.agregarInscriptos(corredor)
+            sistema.agregarInscriptos(corredor, carrera)
             carrera.inscriptos++
-            cargarTabla()
+            
         }
         else{
             alert("NO SE PUDO VALIDAR LA FECHA O NO HAY CUPOS")
         }
+        actualizar()
     }    
 }
 
@@ -136,26 +139,31 @@ function cargarComboCorredores(){
     }
 }
 
-function cargarTabla(){
+function cargarTabla2(){
     let tablita = document.getElementById("tabla");
     tablita.innerHTML = "";
-    let datos = sistema.darTodosCorredores();
-    if (datos.length == 0){
+    let indice = document.getElementById("consultaCarrera").selectedIndex;
+    let corredores = [];
+    if (indice == -1) {
+        let todosCorredores = sistema.darTodosCorredores();
+        for (let i = 0; i < todosCorredores.length; i++) {
+            corredores.push(todosCorredores[i]);
+        }
+    } else {
+        let carrera = sistema.darCarrerasIndice(indice);
+        let filtrados = sistema.filtrarCarrera(carrera);
+        for (let i = 0; i < filtrados.length; i++) {
+            corredores.push(filtrados[i]);
+        }
+        alert(corredores)
+    }
+    
+    if (corredores.length == 0){
         tablita.innerHTML = "Sin Datos";
     }
     else{
-        let encabezado = tablita.insertRow();
-        let nombre = encabezado.insertCell()
-        nombre.innerHTML = "Nombre";
-        let edad = encabezado.insertCell();
-        edad.innerHTML = "Edad";
-        let cedula = encabezado.insertCell();
-        cedula.innerHTML = "Cedula";
-        let ficha = encabezado.insertCell();
-        ficha.innerHTML = "Ficha Medica"
-        let numero =  encabezado.insertCell();
-        numero.innerHTML = "Numero";
-        for(let elem of datos){
+        for(let i = 0; i < corredores.length ; i++){
+            let elem = corredores[i]
             let fila = tablita.insertRow();
             let celdaNombre = fila.insertCell();
             celdaNombre.innerHTML = elem.nombre;
@@ -169,5 +177,61 @@ function cargarTabla(){
             celdaNumero.innerHTML = elem.numeroDorsal;
             
         }
+    }
+}
+
+function cargarPorcentajeElite(){
+    let porcentaje = sistema.porcentajeElite()
+    let p = document.getElementById("porcentajeDeElite")
+    p.innerHTML = "Porcentaje de corredores de Élite: " + porcentaje
+    
+}
+
+function promedioDeInscriptos(){
+    let prom = sistema.promedioDeInscriptos()
+    let p = document.getElementById("promedioInscriptos")
+    p.innerHTML = "Promedio de inscriptos por carrera: " + prom  
+}
+
+function cargarTabla() {
+    let tabla = document.getElementById("tabla");
+    tabla.innerHTML = "";
+    
+    let indice = document.getElementById("consultaCarrera").selectedIndex;
+    let corredores = [];
+    
+    if (indice === -1 || indice === 0) {
+        let todosCorredores = sistema.darTodosCorredores();
+        for (let i = 0; i < todosCorredores.length; i++) {
+            corredores.push(todosCorredores[i]);
+        }
+    } else {
+        let carrera = sistema.darCarrerasIndice(indice);
+        let filtrados = sistema.filtrarCarrera(carrera);
+        for (let i = 0; i < filtrados.length; i++) {
+            corredores.push(filtrados[i]);
+        }
+    }
+    
+    if (corredores.length === 0) {
+        tabla.innerHTML = "<tr><td colspan='5'>Sin Datos</td></tr>";
+        return;
+    }
+    
+    let encabezado = tabla.insertRow();
+    let celda1 = encabezado.insertCell(); celda1.innerHTML = "Nombre";
+    let celda2 = encabezado.insertCell(); celda2.innerHTML = "Edad";
+    let celda3 = encabezado.insertCell(); celda3.innerHTML = "Cédula";
+    let celda4 = encabezado.insertCell(); celda4.innerHTML = "Ficha Médica";
+    let celda5 = encabezado.insertCell(); celda5.innerHTML = "Número";
+    
+    for (let i = 0; i < corredores.length; i++) {
+        let corredor = corredores[i];
+        let fila = tabla.insertRow();
+        let celdaNombre = fila.insertCell(); celdaNombre.innerHTML = corredor.nombre;
+        let celdaEdad = fila.insertCell(); celdaEdad.innerHTML = corredor.edad;
+        let celdaCedula = fila.insertCell(); celdaCedula.innerHTML = corredor.cedula;
+        let celdaFicha = fila.insertCell(); celdaFicha.innerHTML = corredor.fechaVencimiento;
+        let celdaNumero = fila.insertCell(); celdaNumero.innerHTML = corredor.numeroDorsal;
     }
 }
