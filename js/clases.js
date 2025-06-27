@@ -11,11 +11,19 @@ class Carrera{
         return cupos > 0 && cupos < 1000;
     }
     toString(){
-        return this.nombre + " - " + this.departamento + " - "
-        + this.fecha + " - " + this.cupos;
+        return this.nombre + " - " + this.departamento + " - " + this.fecha
+    }
+    toStringMensaje(){
+        return "Carrera: " + this.nombre + " en " + this.departamento + " el "
+        + this.fecha + " Cupo: " + this.cupos;
     }
     compararCon(otraCarrera){
         return this.nombre.toUpperCase().localeCompare(otraCarrera.nombre.toUpperCase());
+    }
+    compararFecha(otro){
+        let fechaA = new Date(this.fecha);
+        let fechaB = new Date(otro.fecha);
+        return fechaA - fechaB;
     }
 }
 
@@ -27,7 +35,9 @@ class Patrocinador{
         this.carrera = carrera;
     }
     
-    
+    toString(){
+        return this.nombre + "(" + this.rubro + ")"
+    }
 
 }
 
@@ -40,9 +50,12 @@ class Corredor{
         this.tipoDeportista = tipoDeportista;
         
     }
-
     toString(){
         return this.nombre + " - " + this.cedula
+    }
+    toStringMensaje(){
+        return ("Nombre: " + this.nombre + " " + this.edad + " años, CI: " + this.cedula + " ficha medica: " +
+        this.fechaVencimiento + " " + this.tipoDeportista)
     }
     compararCon(otro){
         let dif = this.nombre.toUpperCase().localeCompare(otro.nombre.toUpperCase());
@@ -62,8 +75,11 @@ class Inscripcion{
         return this.corredor + " " + this.carrera + " " + this.numeroDorsal
     }
     compararCon(otro){
-        let dif = this.nombre.toUpperCase().localeCompare(otro.nombre.toUpperCase());
+        let dif = this.corredor.nombre.toUpperCase().localeCompare(otro.corredor.nombre.toUpperCase());
         return dif;
+    }
+    compararNumero(otro){
+        return this.numeroDorsal - otro.numeroDorsal
     }
 
 }
@@ -90,6 +106,15 @@ class Sistema{
     }
     darTodosPatrocinadores(){
         return this.listaPatrocinadores
+    }
+    darPatrocinadoresCarrera(carrera){
+        let lista = []
+        for(let elemP of this.listaPatrocinadores){
+            if(elemP.carrera.includes(carrera)){
+                lista.push(elemP)
+            }
+        }
+        return lista
     }
     agregarCorredores(corredor){
         this.listaCorredores.push(corredor)
@@ -124,20 +149,23 @@ class Sistema{
         let conteo = []
         let max = 0
         for(let i = 0; i < this.listaCarreras.length; i++){
-            let cantidad = 0
-            for(let j = i + 1; j < this.listaCarreras.length-1; j++){
-                if (this.listaInscriptos.carrera[i] == this.listaCarreras[j]) {
-                    cantidad ++
+            conteo[i] = 0
+        }
+        for(let j = 0; j < this.listaCarreras.length; j++){
+            for(let elemI of this.listaInscriptos){
+                if(this.listaCarreras[j] == elemI.carrera){
+                    conteo[j]++
                 }
             }
-            conteo.push(cantidad)
-            if (cantidad > max) {
-                max = cantidad
+        }
+        for(let m = 0; m < conteo.length; m++){
+            if(conteo[m] > max){
+                max = conteo[m]
             }
         }
-        for(let i = 0; i < this.listaCarreras.length; i++){
-            if(conteo[i] == max){
-                resultado.push(this.listaCarreras[i])
+        for(let k = 0; k < this.listaCarreras.length; k++){
+            if(conteo[k] == max && max > 0){
+            resultado.push(this.listaCarreras[k])
             }
         }
         return resultado
@@ -146,8 +174,8 @@ class Sistema{
         let resultado = [];
         for(let elemC of this.listaCarreras){
             let inscriptos = false
-            for(let elemI of this.listaInscriptos.carrera){
-                if(elemI == elemC){
+            for(let elemI of this.listaInscriptos){
+                if(elemI.carrera == elemC){
                     inscriptos = true
                 }
             }
@@ -222,4 +250,5 @@ class Sistema{
         return esta    
         
     }
+    
 }
