@@ -65,3 +65,9 @@ footer {
 .sectionCambiar{
     background-color: #d0df27;
 }
+
+
+#mapa{
+    width: 900px;
+    height: 600px;
+}

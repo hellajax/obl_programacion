@@ -11,6 +11,7 @@ Grupo M1D - Anna Mourelle (Número 359282)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/estilos.css">
     <script src="js/clases.js"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/script.js"></script>
     <title>Sitio de corredores</title>
@@ -38,21 +39,21 @@ Grupo M1D - Anna Mourelle (Número 359282)
                     <option value="Canelones" id="2">Canelones</option>
                     <option value="Maldonado" id="3">Maldonado</option>
                     <option value="Rocha" id="4">Rocha</option>
-                    <option value="Treinta y tres" id="5">Treinta y Tres</option>
+                    <option value="Treinta y Tres" id="5">Treinta y Tres</option>
                     <option value="Cerro Largo" id="6">Cerro Largo</option>
                     <option value="Rivera" id="7">Rivera</option>
                     <option value="Artigas" id="8">Artigas</option>
                     <option value="Salto" id="9">Salto</option>
                     <option value="Paysandú" id="10">Paysandú</option>
-                    <option value="Rio Negro" id="11">Río Negro</option>
+                    <option value="Río Negro" id="11">Río Negro</option>
                     <option value="Soriano" id="12">Soriano</option>
                     <option value="Colonia" id="13">Colonia</option>
-                    <option value="San Jose" id="14">San José</option>
+                    <option value="San José" id="14">San José</option>
                     <option value="Flores" id="15">Flores</option>
                     <option value="Florida" id="16">Florida</option>
                     <option value="Lavalleja" id="17">Lavalleja</option>
                     <option value="Durazno" id="18">Durazno</option>
-                    <option value="Tacuarembo" id="19">Tacuarembó</option>
+                    <option value="Tacuarembó" id="19">Tacuarembó</option>
                 </select>
                 <label for="fecha">Fecha:</label>
                 <input type="date" id="fecha" required> 
@@ -156,11 +157,15 @@ Grupo M1D - Anna Mourelle (Número 359282)
         </article>
         <article>
             <h3>Visualizar Mapa:</h3>
-            <form id="mapa">
-                <input type="radio" id="mapaCarreras" name="visualizarMapa" checked>
-                <label for="mapaCarreras">Por Carreras</label>
-                <input type="radio" id="mapaInscripciones" name="visualizarMapa">
-                <label for="mapaInscripciones">Por inscripciones</label>
+            <form id="mapaForm">
+                <div>
+                    <input type="radio" id="mapaCarreras" name="visualizarMapa" checked>
+                    <label for="mapaCarreras">Por Carreras</label>
+                    <input type="radio" id="mapaInscripciones" name="visualizarMapa">
+                    <label for="mapaInscripciones">Por inscripciones</label>
+                    <input type="button" id="botonMapaCarrera" value="Consultar">
+                </div>
+                <div id="mapa"></div>
             </form>
             <br>
             <br>

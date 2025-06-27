@@ -10,8 +10,14 @@ function inicio(){
     document.getElementById("botonConsultaCarrera").addEventListener("click", cargarTabla)
     document.getElementById("botonDatos").addEventListener("click", cambiarEstiloDatos)
     document.getElementById("botonEstadisticas").addEventListener("click", cambiarEstiloEstadisticas)
+    document.getElementById("botonMapaCarrera").addEventListener("click", dibujarRegiones)
     
 }
+
+
+
+
+
 function descargarPDF(mensaje){
     let jsPDF  = window.jspdf.jsPDF
     let pdf = new jsPDF()
@@ -25,7 +31,7 @@ function actualizar(){
     cargarComboCorredores()
     cargarPorcentajeElite()
     carreraSinInscriptos()
-    
+    dibujarRegiones()
     
 }
 function actualizarInscripcion(){
@@ -33,7 +39,7 @@ function actualizarInscripcion(){
     cargarTabla()
     carreraMasInscriptos()
     carreraSinInscriptos()
-    
+    dibujarRegiones()
 
 }
 function cambiarEstiloDatos(){
@@ -60,7 +66,9 @@ function agregarCarrera(){
         
         sistema.agregarCarreras(new Carrera(nombre, departamento, fecha, cupos, inscriptos))
         document.getElementById("carreras").reset();
+        alert(sistema.carrerasPorDepartamento())
         actualizar();
+       
     }
 }
 
@@ -294,3 +302,27 @@ function carreraSinInscriptos(){
     } 
 }
 
+
+function dibujarRegiones(){
+    let lista = []
+    if(document.getElementById("mapaCarreras").checked){
+        lista = sistema.carrerasPorDepartamento()
+    }
+    if(document.getElementById("mapaInscripciones").checked){
+        lista = sistema.inscripcionesPorDepartamento()
+    }
+    google.charts.load('current', {
+    'packages': ['geochart'],
+    })
+    google.charts.setOnLoadCallback(function(){
+        let datos = google.visualization.arrayToDataTable(lista);
+        let opciones = {
+            region: 'UY',
+            displayMode: 'regions',
+            resolution: 'provinces',
+            
+        };
+        let mapa = new google.visualization.GeoChart(document.getElementById("mapa"))
+        mapa.draw(datos, opciones)
+    });
+}

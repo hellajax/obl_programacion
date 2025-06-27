@@ -250,5 +250,26 @@ class Sistema{
         return esta    
         
     }
-    
+    carrerasPorDepartamento(){
+        let conteo = {}
+        for(let elem of this.listaCarreras){
+            conteo[elem.departamento] = (conteo[elem.departamento] || 0) + 1
+        }
+        let lista = [["Departamento", "Cantidad de carreras"]]
+        for(let elem in conteo){
+            lista.push([elem, conteo[elem]])
+        }
+        return lista
+    }
+    inscripcionesPorDepartamento(){
+    let conteo = {};
+    for(let elem of this.listaInscriptos){
+        conteo[elem.carrera.departamento] = (conteo[elem.carrera.departamento] || 0) + 1;
+    }
+    let lista = [["Departamento", "Cantidad de inscripciones"]];
+    for(let elem in conteo){
+        lista.push([elem, conteo[elem]]);
+    }
+    return lista;
+    }   
 }
