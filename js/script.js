@@ -1,3 +1,8 @@
+/*
+Grupo M1D - Rodrigo Charamelo (Número 332270)
+Grupo M1D - Anna Mourelle (Número 359282)
+*/
+
 window.addEventListener('load', inicio);
 let sistema = new Sistema();
 
@@ -135,6 +140,7 @@ function inscribirse() {
                 let patrocinador = sistema.darPatrocinadoresCarrera(carrera);
                 let mensaje = ("Numero: " + numeroDorsal + "\n" + "\n" + corredor.toStringMensaje()
                     + "\n" + "\n" + carrera.toStringMensaje() + "\n" + "\n" + patrocinador);
+                alert(mensaje);
                 descargarPDF(mensaje);
             }
             else {

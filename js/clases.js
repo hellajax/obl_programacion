@@ -1,3 +1,8 @@
+/*
+Grupo M1D - Rodrigo Charamelo (Número 332270)
+Grupo M1D - Anna Mourelle (Número 359282)
+*/
+
 class Carrera {
     constructor(nombre, departamento, fecha, cupos, inscriptos) {
         this.nombre = nombre;
